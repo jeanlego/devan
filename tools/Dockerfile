@@ -26,6 +26,7 @@ RUN apt-get update && \
         python3-pip \
         python3-pexpect \
         python3-virtualenv \
+        python3-distutils \
         xz-utils  \
         locales \
         cpio \
@@ -45,7 +46,13 @@ RUN apt-get update && \
         lz4 \
         zstd \
         file && \
-        /usr/sbin/locale-gen en_US.UTF-8
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN /usr/sbin/locale-gen en_US.UTF-8
+
+RUN pip install \
+	kas
 
 CMD /usr/bin/bash
 

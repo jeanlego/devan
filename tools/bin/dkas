@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+IMAGE_NAME=yoctobuild
+
+TOOLSDIR="$(cd "$(dirname "$0")/.."; pwd)"
+docker build -t "$IMAGE_NAME" "${TOOLSDIR}"
+docker run -it --rm \
+        --privileged \
+        -u $(id -u):$(id -g) \
+	-e "SHELL=/usr/bin/bash" \
+	-v /home:/home \
+        -v /etc/passwd:/etc/passwd \
+        -v /etc/shadow:/etc/shadow \
+        -v /etc/group:/etc/group \
+        -w "$(pwd)" \
+        "$IMAGE_NAME" \
+        kas "$@"
